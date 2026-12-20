@@ -19,7 +19,7 @@ pipeline {
             steps {
                 echo "Verifying Java syntax..."
 
-                bat 'javac --add-modules jdk.httpserver App.java'
+                bat 'javac --add-modules jdk.httpserver app.java'
             }
         }
 
