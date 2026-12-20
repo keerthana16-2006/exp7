@@ -27,17 +27,16 @@ pipeline {
             steps {
                 echo "Building Docker image..."
 
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat "\"C:\\Users\\keert\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
                 echo "Pushing Docker image..."
+                bat "\"C:\\Users\\keert\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe\" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
 
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+                bat "\"C:\\Users\\keert\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe\" push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
