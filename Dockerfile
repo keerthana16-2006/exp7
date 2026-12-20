@@ -3,9 +3,9 @@ FROM eclipse-temurin:17-jdk
 
 WORKDIR /app
 
-COPY App.java .
+COPY app.java .
 
-RUN javac --add-modules jdk.httpserver App.java
+RUN javac --add-modules jdk.httpserver app.java
 
 EXPOSE 5000
 
